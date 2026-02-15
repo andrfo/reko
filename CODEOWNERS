@@ -1,0 +1,8 @@
+# Default owners
+* @reko-norge/core-maintainers
+
+# Critical docs and governance
+/SECURITY.md @reko-norge/core-maintainers
+/AGENTS.md @reko-norge/core-maintainers
+/docs/ @reko-norge/core-maintainers
+/.github/ @reko-norge/core-maintainers

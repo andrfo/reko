@@ -1,0 +1,73 @@
+openapi: 3.1.0
+info:
+  title: REKO Norge API
+  version: 0.1.0
+  description: |
+    Contract-first API skeleton for REKO Norge.
+servers:
+  - url: https://api.example.invalid
+paths:
+  /health:
+    get:
+      summary: Health check
+      operationId: healthCheck
+      responses:
+        '200':
+          description: OK
+  /rings:
+    get:
+      summary: List rings
+      operationId: listRings
+      responses:
+        '200':
+          description: Ring list
+  /products:
+    get:
+      summary: List products for ring and delivery round
+      operationId: listProducts
+      responses:
+        '200':
+          description: Product list
+  /orders:
+    post:
+      summary: Create order
+      operationId: createOrder
+      responses:
+        '201':
+          description: Order created
+components:
+  schemas:
+    Ring:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+    Product:
+      type: object
+      required: [id, producerId, title, priceMinor]
+      properties:
+        id:
+          type: string
+        producerId:
+          type: string
+        title:
+          type: string
+        priceMinor:
+          type: integer
+    Order:
+      type: object
+      required: [id, ringId, producerId, customerId, status]
+      properties:
+        id:
+          type: string
+        ringId:
+          type: string
+        producerId:
+          type: string
+        customerId:
+          type: string
+        status:
+          type: string
